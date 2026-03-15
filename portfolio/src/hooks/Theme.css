@@ -1,0 +1,87 @@
+/* ── Light / Dark theme global fixes ──────────────────────────────────────────
+   These supplement the inline styles in each page component.
+   Import this in your main index.css or App.jsx.
+   The .dark class is assumed to be on <html> or <body> when dark mode is active.
+   If your useTheme hook uses a different toggle mechanism, adjust accordingly.
+─────────────────────────────────────────────────────────────────────────────── */
+
+/* Smooth theme transitions */
+*, *::before, *::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Prevent transition on animations (avoid fighting keyframes) */
+[class*="animate"], canvas {
+  transition: none !important;
+}
+
+/* ── Base page background ──────────────────────────────────────────────────── */
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+body.dark, html.dark body {
+  background-color: #020b18;
+  color: #f1f5f9;
+}
+
+/* ── Typography defaults for light mode ─────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  color: #0f172a;
+}
+body.dark h1, body.dark h2, body.dark h3,
+body.dark h4, body.dark h5, body.dark h6 {
+  color: #f1f5f9;
+}
+
+/* ── Input / textarea light mode ────────────────────────────────────────────── */
+input, textarea, select {
+  color: #0f172a;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(100,116,139,0.22);
+}
+input::placeholder, textarea::placeholder {
+  color: #94a3b8;
+}
+body.dark input, body.dark textarea, body.dark select {
+  color: #f1f5f9;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+}
+body.dark input::placeholder, body.dark textarea::placeholder {
+  color: #64748b;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.5); }
+body.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); }
+
+/* ── Aurora text gradient (light mode needs darker stops) ─────────────────── */
+.aurora-text {
+  background: linear-gradient(135deg, #a855f7, #3b82f6, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Card surfaces ────────────────────────────────────────────────────────── */
+.card-surface {
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(100,116,139,0.16);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+body.dark .card-surface {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+}
+
+/* ── Section background for non-home pages ────────────────────────────────── */
+.page-bg {
+  min-height: 100vh;
+  background: transparent;
+}
