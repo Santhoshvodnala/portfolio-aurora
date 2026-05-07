@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, Link } from "react-router-dom";
 import { useTheme, useAurora } from "../hooks";
 
 const NAV = [
@@ -111,10 +111,17 @@ export default function Navbar() {
   const thBg = dark ? "rgba(255,255,255,0.06)" : "rgba(100,116,139,0.08)";
   const thBorder = dark ? "rgba(255,255,255,0.09)" : "rgba(100,116,139,0.18)";
   const thColor = dark ? "#c084fc" : "#7c3aed";
+  const drawerBg = dark ? "rgba(5,8,24,0.98)" : "rgba(255,255,255,1)";
+  const drawerBdr = dark ? "rgba(255,255,255,0.08)" : "rgba(100,116,139,0.12)";
+  const dividerBg = dark ? "rgba(255,255,255,0.07)" : "rgba(100,116,139,0.12)";
+  const themeBtnBg = dark ? "rgba(255,255,255,0.05)" : "rgba(100,116,139,0.07)";
+  const themeBtnBdr = dark
+    ? "rgba(255,255,255,0.08)"
+    : "rgba(100,116,139,0.15)";
+  const themeBtnCl = dark ? "#94a3b8" : "#475569";
 
   return (
     <>
-      {/* ── Navbar ── */}
       <nav
         style={{
           position: "fixed",
@@ -217,7 +224,7 @@ export default function Navbar() {
 
         {/* Right controls */}
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {/* Theme toggle — always */}
+          {/* Theme toggle */}
           <button
             onClick={toggle}
             style={{
@@ -247,36 +254,26 @@ export default function Navbar() {
 
           {/* Resume — desktop only */}
           {!isMobile && (
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/resume-preview"
               style={{
-                fontFamily: "'Outfit',sans-serif",
-                fontWeight: 700,
-                fontSize: 12,
-                padding: "8px 18px",
-                borderRadius: 10,
-                background: c.grad,
-                color: "#fff",
-                boxShadow: `0 4px 14px ${c.glow1}`,
-                textDecoration: "none",
-                transition: "all 0.2s",
                 display: "inline-flex",
                 alignItems: "center",
-                gap: 6,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-1px)";
-                e.currentTarget.style.boxShadow = `0 8px 24px ${c.glow1}`;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = `0 4px 14px ${c.glow1}`;
+                gap: 10,
+                padding: "10px 22px",
+                borderRadius: 12,
+                fontFamily: "'Outfit',sans-serif",
+                fontWeight: 700,
+                fontSize: 13,
+                background: c.grad,
+                color: "#fff",
+                textDecoration: "none",
+                boxShadow: `0 4px 18px ${c.glow1}`,
+                transition: "all 0.2s",
               }}
             >
-              Resume ↗
-            </a>
+              Resume →
+            </Link>
           )}
 
           {/* Hamburger — mobile only */}
@@ -330,10 +327,9 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* ── Mobile drawer — only when isMobile ── */}
+      {/* Mobile drawer */}
       {isMobile && (
         <>
-          {/* Backdrop */}
           <div
             onClick={() => setOpen(false)}
             style={{
@@ -347,8 +343,6 @@ export default function Navbar() {
               transition: "opacity 0.3s ease",
             }}
           />
-
-          {/* Drawer panel */}
           <div
             style={{
               position: "fixed",
@@ -356,9 +350,9 @@ export default function Navbar() {
               left: 0,
               right: 0,
               zIndex: 39,
-              background: dark ? "rgba(5,8,24,0.98)" : "rgba(255,255,255,1)",
+              background: drawerBg,
               backdropFilter: "blur(28px)",
-              borderBottom: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(100,116,139,0.12)"}`,
+              borderBottom: `1px solid ${drawerBdr}`,
               paddingTop: 84,
               paddingBottom: 28,
               paddingLeft: 20,
@@ -372,7 +366,6 @@ export default function Navbar() {
                 : "none",
             }}
           >
-            {/* Nav links */}
             <div
               style={{
                 display: "flex",
@@ -409,19 +402,9 @@ export default function Navbar() {
                 </NavLink>
               ))}
             </div>
-
-            {/* Divider */}
             <div
-              style={{
-                height: 1,
-                background: dark
-                  ? "rgba(255,255,255,0.07)"
-                  : "rgba(100,116,139,0.12)",
-                marginBottom: 20,
-              }}
+              style={{ height: 1, background: dividerBg, marginBottom: 20 }}
             />
-
-            {/* Theme + Resume row */}
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <button
                 onClick={toggle}
@@ -432,42 +415,38 @@ export default function Navbar() {
                   padding: "10px 16px",
                   borderRadius: 12,
                   flex: 1,
-                  background: dark
-                    ? "rgba(255,255,255,0.05)"
-                    : "rgba(100,116,139,0.07)",
-                  border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(100,116,139,0.15)"}`,
+                  background: themeBtnBg,
+                  border: `1px solid ${themeBtnBdr}`,
                   cursor: "pointer",
                   fontFamily: "'Outfit',sans-serif",
                   fontSize: 13,
                   fontWeight: 600,
-                  color: dark ? "#94a3b8" : "#475569",
+                  color: themeBtnCl,
                 }}
               >
                 {dark ? <Sun /> : <Moon />}
                 <span>{dark ? "Light mode" : "Dark mode"}</span>
               </button>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to="/resume-preview"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: 6,
-                  padding: "10px 18px",
+                  gap: 8,
+                  padding: "10px 22px",
                   borderRadius: 12,
-                  background: c.grad,
-                  color: "#fff",
                   fontFamily: "'Outfit',sans-serif",
                   fontWeight: 700,
                   fontSize: 13,
+                  background: c.grad,
+                  color: "#fff",
                   textDecoration: "none",
-                  boxShadow: `0 4px 14px ${c.glow1}`,
-                  whiteSpace: "nowrap",
+                  boxShadow: `0 4px 18px ${c.glow1}`,
+                  transition: "all 0.2s",
                 }}
               >
-                Resume ↗
-              </a>
+                Resume →
+              </Link>
             </div>
           </div>
         </>

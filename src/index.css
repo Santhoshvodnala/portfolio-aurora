@@ -1,107 +1,101 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
 
+/* ── Base: html inherits from the inline script set in index.html ── */
+html {
+  min-height: 100vh;
+  /* dark default — matches hooks.js `s ? s==="dark" : true` */
+  background-color: #050818;
+  color: #f0eeff;
+}
 body {
-  font-family: 'Manrope', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  transition: background 0.35s ease, color 0.35s ease;
+  min-height: 100vh;
+  background-color: inherit;
+  color: inherit;
+  transition: background-color 0.25s ease, color 0.2s ease;
 }
 
-/* ── Dark (default) ── */
-body        { background: #050818; color: #f0eeff; }
-/* ── Light ── */
-.light body, body.light { background: #f5f3ff; color: #1e1333; }
-
-::selection {
-  background: rgba(168, 85, 247, 0.25);
-  color: #c084fc;
+/* ── Dark mode (html.dark or body.dark) ── */
+html.dark, body.dark {
+  background-color: #050818;
+  color: #f0eeff;
+}
+html.dark body, body.dark {
+  background-color: #050818;
+  color: #f0eeff;
 }
 
-::-webkit-scrollbar { width: 4px; }
+/* ── Light mode (html.light or body.light) ── */
+html.light, body.light {
+  background-color: #f5f3ff;
+  color: #1e1333;
+}
+html.light body, body.light {
+  background-color: #f5f3ff;
+  color: #1e1333;
+}
+
+/* ── Sections transparent so html/body color shows through ── */
+section, main, article, aside, footer, header {
+  background-color: transparent;
+}
+
+/* ── Headings ── */
+h1, h2, h3, h4, h5, h6 { color: inherit; }
+
+/* ── Paragraphs — no !important so inline styles always win ── */
+p { color: inherit; }
+
+/* ── Inputs dark default ── */
+input, textarea, select {
+  background: rgba(255,255,255,0.05);
+  color: #f0eeff;
+  border: 1px solid rgba(168,85,247,0.16);
+  border-radius: 8px;
+}
+input::placeholder, textarea::placeholder { color: rgba(240,238,255,0.28); }
+
+html.light input,
+html.light textarea,
+html.light select,
+body.light input,
+body.light textarea,
+body.light select {
+  background: rgba(255,255,255,0.9);
+  color: #1e1333;
+  border: 1px solid rgba(168,85,247,0.14);
+}
+html.light input::placeholder,
+html.light textarea::placeholder,
+body.light input::placeholder,
+body.light textarea::placeholder { color: rgba(30,19,51,0.32); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #ec4899, #a855f7, #06b6d4);
-  border-radius: 4px;
-}
+::-webkit-scrollbar-thumb { background: rgba(168,85,247,0.2); border-radius: 3px; }
+html.light ::-webkit-scrollbar-thumb,
+body.light ::-webkit-scrollbar-thumb { background: rgba(147,51,234,0.15); }
 
-/* Aurora gradient text */
-.aurora-text {
+/* ── Aurora gradient text ── */
+.aurora-text, .aurora-shimmer {
   background: linear-gradient(135deg, #ec4899, #a855f7, #06b6d4);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Aurora gradient bg */
-.aurora-bg {
-  background: linear-gradient(135deg, #ec4899, #a855f7, #06b6d4);
-}
+/* ── No transition on canvas/animations ── */
+canvas { transition: none !important; }
 
-/* Animated shimmer on gradient text */
-.aurora-shimmer {
-  background: linear-gradient(135deg, #ec4899 0%, #a855f7 40%, #06b6d4 70%, #ec4899 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmer 4s linear infinite;
-}
-@keyframes shimmer {
-  to { background-position: 200% center; }
-}
-
-/* Hover underline */
-.au-link {
-  position: relative;
-  text-decoration: none;
-}
-.au-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px; left: 0;
-  width: 0; height: 1.5px;
-  background: linear-gradient(90deg, #ec4899, #a855f7, #06b6d4);
-  transition: width 0.3s ease;
-}
-.au-link:hover::after { width: 100%; }
-
-/* Card hover lift */
-.card-hover {
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-.card-hover:hover {
-  transform: translateY(-4px);
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33%       { transform: translateY(-14px) rotate(1deg); }
-  66%       { transform: translateY(-6px) rotate(-1deg); }
-}
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.6; }
-  50%       { opacity: 1; }
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-@keyframes scroll-line {
-  0%   { transform: translateY(-100%); }
-  100% { transform: translateY(300%); }
-}
-@keyframes spin-cw  { to { transform: rotate(360deg);  } }
-@keyframes spin-ccw { to { transform: rotate(-360deg); } }
-@keyframes burst-p {
-  0%   { transform: translate(-50%,-50%) rotate(var(--a)) translateX(0)         scale(1); opacity: 1; }
-  100% { transform: translate(-50%,-50%) rotate(var(--a)) translateX(var(--d))  scale(0); opacity: 0; }
-}
-@keyframes word-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0);   }
-}
+/* ── Keyframes ── */
+@keyframes pulse-glow  { 0%,100%{opacity:.6}  50%{opacity:1} }
+@keyframes blink       { 0%,100%{opacity:1}   50%{opacity:0} }
+@keyframes spin-cw     { to{transform:rotate(360deg)} }
+@keyframes spin-ccw    { to{transform:rotate(-360deg)} }
+@keyframes spin-slow   { to{transform:rotate(360deg)} }
+@keyframes float       { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+@keyframes scroll-line { 0%{transform:translateY(-100%)} 100%{transform:translateY(300%)} }
+@keyframes shrink-bar  { from{transform:scaleX(1)} to{transform:scaleX(0)} }
+@keyframes pulse-hint  { 0%,100%{opacity:.22} 50%{opacity:.55} }
+@keyframes word-up     { from{transform:translateY(100%);opacity:0} to{transform:translateY(0);opacity:1} }
+@keyframes burst-p     { to{transform:rotate(var(--a)) translateX(var(--d));opacity:0} }

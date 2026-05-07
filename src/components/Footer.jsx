@@ -10,16 +10,13 @@ const SOCIAL = [
 export default function Footer() {
   const [dark] = useTheme();
   const c = useAurora(dark);
-  const txt = dark ? "#94a3b8" : "#475569";
-  const bdr = dark ? "rgba(255,255,255,0.07)" : "rgba(100,116,139,0.14)";
 
   return (
     <footer
       style={{
-        borderTop: `1px solid ${bdr}`,
-        padding: "28px 24px 20px",
-        background: dark ? "rgba(5,8,24,0.4)" : "rgba(255,255,255,0.6)",
-        backdropFilter: "blur(12px)",
+        borderTop: `1px solid ${c.border}`,
+        padding: "24px 24px 20px",
+        background: dark ? "rgba(5,8,24,0.6)" : "rgba(245,243,255,0.95)",
       }}
     >
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
@@ -30,10 +27,18 @@ export default function Footer() {
             justifyContent: "space-between",
             alignItems: "center",
             gap: 16,
+            marginBottom: 16,
           }}
         >
-          {/* Name + intern badge */}
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {/* Name + badge */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              flexWrap: "wrap",
+            }}
+          >
             <div
               style={{
                 width: 32,
@@ -57,17 +62,18 @@ export default function Footer() {
                 SV
               </span>
             </div>
+
             <span
               style={{
                 fontFamily: "'Outfit',sans-serif",
                 fontWeight: 600,
                 fontSize: 13,
-                color: txt,
+                color: c.text,
               }}
             >
               Santhosh Vodnala
             </span>
-            {/* Infosys intern badge */}
+
             <span
               style={{
                 display: "inline-flex",
@@ -76,9 +82,9 @@ export default function Footer() {
                 padding: "3px 10px",
                 borderRadius: 20,
                 background: dark
-                  ? "rgba(0,116,199,0.12)"
+                  ? "rgba(0,116,199,0.14)"
                   : "rgba(0,116,199,0.08)",
-                border: `1px solid ${dark ? "rgba(0,116,199,0.3)" : "rgba(0,116,199,0.2)"}`,
+                border: `1px solid ${dark ? "rgba(0,116,199,0.32)" : "rgba(0,116,199,0.2)"}`,
               }}
             >
               <span
@@ -87,7 +93,7 @@ export default function Footer() {
                   height: 6,
                   borderRadius: "50%",
                   background: "#0074C7",
-                  boxShadow: "0 0 5px rgba(0,116,199,0.6)",
+                  boxShadow: "0 0 5px rgba(0,116,199,0.5)",
                   flexShrink: 0,
                 }}
               />
@@ -119,11 +125,11 @@ export default function Footer() {
                   fontSize: 12,
                   color: c.accent,
                   textDecoration: "none",
-                  opacity: 0.7,
+                  opacity: 0.75,
                   transition: "opacity 0.2s",
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.7")}
+                onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.75")}
               >
                 {s.label}
               </a>
@@ -131,25 +137,23 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Copyright */}
+        {/* Copyright — div not p to avoid CSS cascade issues */}
         <div
           style={{
-            marginTop: 18,
             paddingTop: 14,
-            borderTop: `1px solid ${bdr}`,
+            borderTop: `1px solid ${c.border}`,
             textAlign: "center",
           }}
         >
-          <p
+          <div
             style={{
               fontFamily: "'Outfit',sans-serif",
               fontSize: 11,
-              color: txt,
-              opacity: 0.5,
+              color: c.subtle,
             }}
           >
             © {new Date().getFullYear()} Santhosh Vodnala
-          </p>
+          </div>
         </div>
       </div>
     </footer>

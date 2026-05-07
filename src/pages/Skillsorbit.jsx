@@ -250,7 +250,7 @@ export default function SkillsOrbit({ dark = false }) {
         ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
         ctx.fillStyle = dark
           ? `rgba(148,163,184,${p.a * 0.35})`
-          : `rgba(71,85,105,${p.a * 0.13})`;
+          : `rgba(71,85,105,${p.a * 0.28})`;
         ctx.fill();
       });
 
@@ -259,10 +259,11 @@ export default function SkillsOrbit({ dark = false }) {
         const rx = cat.orbitRadius * scale;
         const ry = rx * TILT;
         const dimmed = active && active !== key;
+        const orbitOpacity = dimmed ? "0a" : dark ? "30" : "50";
         ctx.save();
         ctx.beginPath();
         ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = cat.color + (dimmed ? "0a" : "30");
+        ctx.strokeStyle = cat.color + orbitOpacity;
         ctx.lineWidth = 0.8;
         ctx.setLineDash([4, 7]);
         ctx.stroke();
@@ -275,13 +276,14 @@ export default function SkillsOrbit({ dark = false }) {
         if (active && active !== key) return;
         const ps = pos[key];
         if (!ps) return;
+        const lineOpacity = dark ? "28" : "38";
         ps.forEach((p, i) => {
           const ni = (i + 1) % ps.length;
           const np = ps[ni];
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(np.x, np.y);
-          ctx.strokeStyle = cat.color + "28";
+          ctx.strokeStyle = cat.color + lineOpacity;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         });
@@ -310,14 +312,15 @@ export default function SkillsOrbit({ dark = false }) {
           }),
         );
         if (best && bestD < 160 * scale + 80) {
+          const crossOpacity = dark ? "44" : "55";
           const gr = ctx.createLinearGradient(
             best.x1,
             best.y1,
             best.x2,
             best.y2,
           );
-          gr.addColorStop(0, cA + "44");
-          gr.addColorStop(1, cB + "44");
+          gr.addColorStop(0, cA + crossOpacity);
+          gr.addColorStop(1, cB + crossOpacity);
           ctx.beginPath();
           ctx.moveTo(best.x1, best.y1);
           ctx.lineTo(best.x2, best.y2);
@@ -465,25 +468,25 @@ export default function SkillsOrbit({ dark = false }) {
                   transition:
                     "transform 0.25s cubic-bezier(.34,1.56,.64,1), opacity 0.35s",
                   cursor: "pointer",
-                  minWidth: 68,
-                  padding: "7px 10px",
-                  borderRadius: 11,
-                  background: dark ? `${cat.color}14` : `${cat.color}18`,
+                  minWidth: 78,
+                  padding: "9px 12px",
+                  borderRadius: 12,
+                  background: dark ? `${cat.color}14` : `${cat.color}28`,
                   border: `1.5px solid ${cat.color}${isHov ? "bb" : "44"}`,
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  gap: 3,
-                  boxShadow: isHov ? `0 0 18px ${cat.glow}` : "none",
+                  gap: 4,
+                  boxShadow: isHov ? `0 0 22px ${cat.glow}` : "none",
                   backdropFilter: "blur(4px)",
                   userSelect: "none",
                 }}
               >
-                <span style={{ fontSize: 13, lineHeight: 1 }}>{sk.icon}</span>
+                <span style={{ fontSize: 15, lineHeight: 1 }}>{sk.icon}</span>
                 <span
                   style={{
                     fontFamily: "'Outfit', sans-serif",
-                    fontSize: sk.name.length > 9 ? 9 : 10,
+                    fontSize: sk.name.length > 9 ? 10 : 11,
                     fontWeight: 700,
                     color: cat.color,
                     textAlign: "center",

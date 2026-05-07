@@ -9,32 +9,15 @@ import Experience from "./pages/Experience";
 import Projects from "./pages/Projects";
 import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
-import { useTheme, useAurora } from "./hooks";
+import { ThemeProvider, useTheme, useAurora } from "./hooks";
+import ResumePreview from "./pages/ResumePreview";
 
-// ── Sync dark class onto <html> so CSS selectors & global styles work ─────────
-function ThemeSync() {
-  const [dark] = useTheme();
-  useEffect(() => {
-    const root = document.documentElement;
-    if (dark) {
-      root.classList.add("dark");
-      document.body.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-      document.body.classList.remove("dark");
-    }
-  }, [dark]);
-  return null;
-}
-
-// ── Scroll to top on route change ─────────────────────────────────────────────
 function ScrollTop() {
   const { pathname } = useLocation();
   useEffect(() => window.scrollTo(0, 0), [pathname]);
   return null;
 }
 
-// ── Fade-in animation on route change ─────────────────────────────────────────
 function PageWrap({ children }) {
   const { pathname } = useLocation();
   const [show, setShow] = useState(false);
@@ -56,28 +39,23 @@ function PageWrap({ children }) {
   );
 }
 
-// ── Cursor glow — desktop only ────────────────────────────────────────────────
 function CursorGlow() {
   const [dark] = useTheme();
   const c = useAurora(dark);
   const [pos, setPos] = useState({ x: -400, y: -400 });
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 1024);
-
   useEffect(() => {
-    const resize = () => setIsMobile(window.innerWidth < 1024);
-    window.addEventListener("resize", resize);
-    return () => window.removeEventListener("resize", resize);
+    const fn = () => setIsMobile(window.innerWidth < 1024);
+    window.addEventListener("resize", fn);
+    return () => window.removeEventListener("resize", fn);
   }, []);
-
   useEffect(() => {
     if (isMobile) return;
     const fn = (e) => setPos({ x: e.clientX, y: e.clientY });
     window.addEventListener("mousemove", fn);
     return () => window.removeEventListener("mousemove", fn);
   }, [isMobile]);
-
   if (isMobile) return null;
-
   return (
     <div
       style={{
@@ -96,22 +74,11 @@ function CursorGlow() {
   );
 }
 
-// ── Layout ─────────────────────────────────────────────────────────────────────
 function Layout() {
   const [dark] = useTheme();
-  const c = useAurora(dark);
-
-  // Light mode: clean white/near-white bg; Dark mode: deep navy
-  const pageBg = dark ? c.bg || "#020b18" : "#f8fafc";
-
+  // No background here — body handles it via hooks.js applyThemeToDOM
   return (
-    <div
-      style={{
-        background: pageBg,
-        minHeight: "100vh",
-        transition: "background 0.35s ease",
-      }}
-    >
+    <div style={{ minHeight: "100vh", background: "transparent" }}>
       <CursorGlow />
       <Navbar />
       <main>
@@ -123,6 +90,7 @@ function Layout() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/skills" element={<Skills />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/resume-preview" element={<ResumePreview />} />
           </Routes>
         </PageWrap>
       </main>
@@ -131,17 +99,19 @@ function Layout() {
   );
 }
 
-// ── App ────────────────────────────────────────────────────────────────────────
 export default function App() {
   const [loaded, setLoaded] = useState(false);
   return (
     <BrowserRouter>
-      <ThemeSync />
-      <ScrollTop />
-      {!loaded && <Loader onComplete={() => setLoaded(true)} />}
-      <div style={{ opacity: loaded ? 1 : 0, transition: "opacity 0.5s ease" }}>
-        <Layout />
-      </div>
+      <ThemeProvider>
+        <ScrollTop />
+        {!loaded && <Loader onComplete={() => setLoaded(true)} />}
+        <div
+          style={{ opacity: loaded ? 1 : 0, transition: "opacity 0.5s ease" }}
+        >
+          <Layout />
+        </div>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

@@ -12,60 +12,16 @@ import { personal, stats, certifications } from "../data";
 
 function JNTUHLogo({ size = 52 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" fill="none">
-      <circle
-        cx="32"
-        cy="32"
-        r="30"
-        fill="#1a3a6b"
-        stroke="#c9a84c"
-        strokeWidth="2.2"
-      />
-      <circle
-        cx="32"
-        cy="32"
-        r="24"
-        fill="none"
-        stroke="#c9a84c"
-        strokeWidth="0.7"
-        opacity="0.35"
-      />
-      <text
-        x="32"
-        y="27"
-        textAnchor="middle"
-        fill="#c9a84c"
-        style={{
-          fontFamily: "'Outfit',sans-serif",
-          fontWeight: 800,
-          fontSize: "11px",
-          letterSpacing: "0.05em",
-        }}
-      >
-        JNTU
-      </text>
-      <text
-        x="32"
-        y="38"
-        textAnchor="middle"
-        fill="#ffffff"
-        style={{
-          fontFamily: "'Outfit',sans-serif",
-          fontWeight: 600,
-          fontSize: "7px",
-          letterSpacing: "0.08em",
-        }}
-      >
-        HYDERABAD
-      </text>
-      <path
-        d="M12 46 Q32 52 52 46"
-        stroke="#c9a84c"
-        strokeWidth="0.9"
-        fill="none"
-        opacity="0.5"
-      />
-    </svg>
+    <img
+      src="/jntuhlogo.png"
+      width={size}
+      height={size}
+      alt="JNTUH Logo"
+      style={{
+        borderRadius: 12,
+        objectFit: "cover",
+      }}
+    />
   );
 }
 
@@ -88,10 +44,11 @@ const BTECH = {
     "Full-Stack Development",
   ],
   activities: [
-    "Final Year Project: Student Result Portal using Spring Boot & React",
-    "Technical Lead – College Tech Fest (2023)",
+    "Final Year Project: Web-Meet with AI integrated",
+    "Technical Lead – College Tech Fest (2024)",
     "Member – CSE Department Coding Club",
-    "Participated in Smart India Hackathon 2023",
+    "Active Contributor to GitHub Projects",
+    "Participated in Coding Contests (LeetCode / HackerRank)",
   ],
 };
 

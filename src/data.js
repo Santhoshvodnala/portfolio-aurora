@@ -3,7 +3,7 @@ export const personal = {
   initials: "VS",
   role: "Software Developer",
   bio: "Software Developer with experience designing and developing scalable, high-performance applications. Skilled in delivering reliable, low-latency solutions while contributing across all phases of the development lifecycle. Strong focus on writing efficient, testable code and driving continuous improvement.",
-  bio2: "Fresh graduate from JNTUH UCE Rajanna Sircilla, currently interning at Infosys as a Software Developer. Passionate about building clean, scalable solutions that make a real impact.",
+  bio2: "Fresh graduate from JNTUH UNIVERSITY COLLEGE OF ENGINEERING RAJANNA SIRCILLA, currently interning at Infosys as a Software Developer. Passionate about building clean, scalable solutions that make a real impact.",
   email: "santhoshvodnala42@gmail.com",
   phone: "+91 9390487248",
   location: "Peddapalli, Telangana",
@@ -79,6 +79,7 @@ export const projects = [
     github: "https://github.com/Santhoshvodnala/JobsPortal",
     live: null,
     category: "Fullstack",
+    live: "https://jobs-portal-react-app.vercel.app/",
     featured: true,
   },
   {
@@ -89,7 +90,27 @@ export const projects = [
     github: "https://github.com/Santhoshvodnala/WebMeet-AI",
     live: null,
     category: "Fullstack",
+    live: "https://github.com/Santhoshvodnala/WebMeet-AI",
     featured: true,
+  },
+  {
+    title: "Developer Portfolio",
+    subtitle: "Personal portfolio website",
+    desc: "A modern animated developer portfolio with aurora UI theme and interactive components.",
+    category: "Frontend",
+    github: "https://github.com/Santhoshvodnala/portfolio",
+    live: "https://github.com/Santhoshvodnala/portfolio",
+    tech: ["React", "JavaScript", "CSS"],
+  },
+
+  {
+    title: "Movies Application",
+    subtitle: "Movie browsing platform",
+    desc: "Full stack movie application with Spring Boot backend and React frontend.",
+    category: "Fullstack",
+    github: "https://github.com/Santhoshvodnala/movies",
+    live: "https://moviqo.vercel.app/",
+    tech: ["React", "Spring Boot", "PostgreSQL"],
   },
 ];
 

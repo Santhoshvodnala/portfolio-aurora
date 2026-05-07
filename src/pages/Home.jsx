@@ -184,7 +184,7 @@ function drawNeuralWeb(ctx, pos, W, H, ts) {
   Object.entries(pos).forEach(([key, chips]) =>
     chips.forEach((p) => all.push({ ...p, key, color: ORBIT_CATS[key].color })),
   );
-  const THRESH = Math.min(W, H) * 0.32;
+  const THRESH = Math.min(W, H) * 0.28; // was 0.32
   for (let i = 0; i < all.length; i++)
     for (let j = i + 1; j < all.length; j++) {
       const a = all[i],
@@ -276,8 +276,10 @@ function HeroOrbit({ dark }) {
       });
       const pos = {};
       Object.entries(ORBIT_CATS).forEach(([key, cat]) => {
-        const rx = cat.rx * W,
-          ry = cat.ry * H;
+        const GAP = 16; // 🔥 control distance (increase = more gap)
+
+        const rx = cat.rx * W + GAP,
+          ry = cat.ry * H + GAP * 0.6;
         pos[key] = anglesRef.current[key].map((a) => ({
           x: cx + rx * Math.cos(a),
           y: cy + ry * Math.sin(a),
@@ -419,7 +421,7 @@ function HeroOrbit({ dark }) {
                 position: "absolute",
                 left: p.x,
                 top: p.y,
-                transform: `translate(-50%,-50%) scale(${isHov ? 1.25 : 1.0})`,
+                transform: `translate(-50%,-50%) scale(${isHov ? 1.3 : 0.9 + depth * 0.2})`, //scale(${isHov ? 1.25 : 1.0})
                 zIndex: isHov ? 99 : Math.round(depth * 18 + 2),
                 opacity: isHov ? 1 : 0.52 + 0.48 * depth,
                 transition:
@@ -748,60 +750,16 @@ function FocusCard({ area, dark }) {
 // ── JNTU Logo ─────────────────────────────────────────────────────────────────
 function JNTUHLogo({ size = 52 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" fill="none">
-      <circle
-        cx="32"
-        cy="32"
-        r="30"
-        fill="#1a3a6b"
-        stroke="#c9a84c"
-        strokeWidth="2.2"
-      />
-      <circle
-        cx="32"
-        cy="32"
-        r="24"
-        fill="none"
-        stroke="#c9a84c"
-        strokeWidth="0.7"
-        opacity="0.35"
-      />
-      <text
-        x="32"
-        y="27"
-        textAnchor="middle"
-        fill="#c9a84c"
-        style={{
-          fontFamily: "'Outfit',sans-serif",
-          fontWeight: 800,
-          fontSize: "11px",
-          letterSpacing: "0.05em",
-        }}
-      >
-        JNTU
-      </text>
-      <text
-        x="32"
-        y="38"
-        textAnchor="middle"
-        fill="#ffffff"
-        style={{
-          fontFamily: "'Outfit',sans-serif",
-          fontWeight: 600,
-          fontSize: "7px",
-          letterSpacing: "0.08em",
-        }}
-      >
-        HYDERABAD
-      </text>
-      <path
-        d="M12 46 Q32 52 52 46"
-        stroke="#c9a84c"
-        strokeWidth="0.9"
-        fill="none"
-        opacity="0.5"
-      />
-    </svg>
+    <img
+      src="/jntuhlogo.png"
+      width={size}
+      height={size}
+      alt="JNTUH Logo"
+      style={{
+        borderRadius: 12,
+        objectFit: "cover",
+      }}
+    />
   );
 }
 
@@ -825,7 +783,7 @@ const BTECH = {
     "Full-Stack Development",
   ],
   activities: [
-    "Final Year Project: Student Result Portal using Spring Boot & React",
+    "Final Year Project: Web-Meet with AI integrated",
     "Technical Lead – College Tech Fest (2023)",
     "Member – CSE Department Coding Club",
     "Participated in Smart India Hackathon 2023",
@@ -1662,7 +1620,7 @@ export default function Home() {
                 style={{
                   position: "absolute",
                   inset: -5,
-                  borderRadius: "50%",
+                  borderRadius: 12,
                   background: `conic-gradient(${c.accent},#38bdf8,#a78bfa,#34d399,${c.accent})`,
                   opacity: 0.55,
                   animation: "spin-slow 9s linear infinite",
@@ -1672,7 +1630,7 @@ export default function Home() {
                 style={{
                   position: "absolute",
                   inset: -2,
-                  borderRadius: "50%",
+                  borderRadius: 12,
                   background: dark ? "#020b18" : "#f8fafc",
                 }}
               />
@@ -1680,7 +1638,7 @@ export default function Home() {
                 style={{
                   position: "absolute",
                   inset: 0,
-                  borderRadius: "50%",
+                  borderRadius: 12,
                   overflow: "hidden",
                   background: dark
                     ? "linear-gradient(135deg,#1e293b,#0f172a)"
@@ -1688,7 +1646,7 @@ export default function Home() {
                 }}
               >
                 <img
-                  src="/Photo.jpg"
+                  src="/devloper image.gif"
                   alt={personal.name}
                   style={{
                     width: "100%",
@@ -1831,10 +1789,8 @@ export default function Home() {
                 </span>
               ))}
             </div>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/resume-preview"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -1850,15 +1806,9 @@ export default function Home() {
                 boxShadow: `0 4px 18px ${c.glow1}`,
                 transition: "all 0.2s",
               }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.boxShadow = `0 8px 28px ${c.glow1}`)
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.boxShadow = `0 4px 18px ${c.glow1}`)
-              }
             >
-              Download Resume ↓
-            </a>
+              Preview Resume →
+            </Link>
           </div>
         </div>
 
