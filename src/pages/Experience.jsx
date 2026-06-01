@@ -29,7 +29,7 @@ export default function Experience() {
     <div
       ref={ref}
       style={{
-        minHeight: "100vh",
+        minHeight: "110vh",
         padding: isMobile ? "90px 20px 60px" : "112px 24px 80px",
         maxWidth: 860,
         margin: "0 auto",
