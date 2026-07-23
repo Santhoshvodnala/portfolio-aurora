@@ -14,7 +14,19 @@ import ResumePreview from "./pages/ResumePreview";
 
 function ScrollTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+
+  useEffect(() => {
+    async function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "smooth", // Optional: remove if you want instant scrolling
+      });
+    }
+
+    scrollToTop();
+  }, [pathname]);
+
   return null;
 }
 
